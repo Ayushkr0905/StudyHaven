@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyHaven - Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="api-client.js"></script>
+    <script src="frontend-mock.js"></script>
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="logo">
+        <h1>StudyHaven</h1>
+      </div>
+      <nav class="nav-links">
+        <a href="main.html" class="nav-item active">Dashboard</a>
+        <a href="calender.html" class="nav-item">Calendar</a>
+        <a href="tasks.html" class="nav-item">Tasks</a>
+        <a href="notes.html" class="nav-item">Notes</a>
+        <a href="focus-tools.html" class="nav-item">Focus Tools</a>
+        <a href="settings.html" class="nav-item">Settings</a>
+      </nav>
+    </div>
+
+    <div class="main-content">
+      <header>
+        <div id="connection-status" style="margin-right: 15px; color: #666;"></div>
+        <div class="user-info">
+          <span id="username">Guest</span>
+          <button class="logout-btn" onclick="logout()">Log Out</button>
+        </div>
+        <button id="login-btn" class="login-btn" onclick="showLogin()">Log In</button>
+      </header>
+      <div class="greeting">
+        <h2 id="greeting-text">Hello, Guest!</h2>
+      </div>
+      <div class="features">
+        <div class="feature-box">
+          <h3>Calendar</h3>
+          <p>Organize your schedule with ease.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Tasks</h3>
+          <p>Keep track of assignments and to-do lists.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Notes</h3>
+          <p>Take notes and access them anytime.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Focus Tools</h3>
+          <p>Use Pomodoro timers and ambient noise to stay focused.</p>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        const connectionStatus = document.getElementById('connection-status');
+        const usernameElement = document.getElementById('username');
+        const loginBtn = document.getElementById('login-btn');
+        const userInfo = document.querySelector('.user-info');
+        const greetingText = document.getElementById('greeting-text');
+        
+        // Test backend connection
+        try {
+          await ApiClient.testConnection();
+          connectionStatus.textContent = "Online Mode";
+          connectionStatus.style.color = "green";
+        } catch (error) {
+          connectionStatus.textContent = "Offline Mode";
+          connectionStatus.style.color = "orange";
+        }
+        
+        // Check if user is logged in
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        
+        if (user && user.username) {
+          // User is logged in
+          usernameElement.textContent = user.username;
+          greetingText.textContent = `Hello, ${user.username}!`;
+          loginBtn.style.display = 'none';
+          userInfo.style.display = 'flex';
+        } else {
+          // User is not logged in
+          userInfo.style.display = 'none';
+          loginBtn.style.display = 'block';
+        }
+      });
+      
+      function showLogin() {
+        window.location.href = "login.html";
+      }
+      
+      function logout() {
+        localStorage.removeItem('user');
+        window.location.reload();
+      }
+    </script>
+  </body>
+</html>
